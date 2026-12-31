@@ -370,13 +370,8 @@ body::before {
 
 
 /* Mobile layout */
-@media (max-width: 768px) {
-    .about h2 {
-        text-align: center;
-        width: 100%;
-        margin: 0 auto 20px;
-    }
-}
+
+
 @media screen and (max-width: 768px) {
 
     * {
@@ -416,9 +411,12 @@ body::before {
         padding: 0;
     }
 
-    .about h2 {
-        text-align: center;
-    }
+   .about h2 {
+    text-align: center;
+    padding-left: 0;
+    width: 100%;
+    margin: 0 auto 20px;
+}
 
     .about-content {
         display: flex;
