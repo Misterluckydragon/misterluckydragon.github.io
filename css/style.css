@@ -370,8 +370,13 @@ body::before {
 
 
 /* Mobile layout */
-
-
+@media (max-width: 768px) {
+    .about h2 {
+        text-align: center;
+        width: 100%;
+        margin: 0 auto 20px;
+    }
+}
 @media screen and (max-width: 768px) {
 
     * {
@@ -411,11 +416,13 @@ body::before {
         padding: 0;
     }
 
-   .about h2 {
-    text-align: center;
-    padding-left: 0;
+.about h2 {
+    display: block;
+    text-align: center ;
+    padding: 0 ;
     width: 100%;
-    margin: 0 auto 20px;
+    margin: 0 0 20px;
+}
 }
 
     .about-content {
@@ -481,4 +488,4 @@ body::before {
     .blossoms span:nth-child(even) {
         display: none;
     }
-}
+
