@@ -385,3 +385,40 @@ body::before {
         display: none;
     }
 }
+/* Restore desktop About Me layout */
+
+@media screen and (min-width: 769px) {
+
+    .about h2 {
+        text-align: left;
+        padding-left: 60px;
+    }
+
+    .about-content {
+        display: flex;
+        flex-direction: row !important;
+        align-items: center;
+        gap: 40px;
+        width: 100%;
+    }
+
+    .about .profile {
+        width: 220px;
+        height: 280px;
+        object-fit: cover;
+        object-position: center 35%;
+        border-radius: 10px;
+        flex-shrink: 0;
+        margin: 0;
+    }
+
+    .about-text {
+        flex: 1 !important;
+        width: auto !important;
+        min-height: 220px;
+        padding: 30px;
+        font-size: 18px;
+        line-height: 1.5;
+        box-sizing: border-box;
+    }
+}
