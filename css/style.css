@@ -371,43 +371,25 @@ body::before {
 
 /* Mobile layout */
 
-@media (max-width: 768px) {
+@media screen and (max-width: 768px) {
+
+    * {
+        box-sizing: border-box;
+    }
+
+    html, body {
+        width: 100%;
+        margin: 0;
+        overflow-x: hidden;
+    }
 
     .wrapper {
         width: 92%;
+        max-width: 100%;
         margin: 20px auto;
     }
 
-    .about-content {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 20px;
-    }
-
-    .about h2 {
-        text-align: center;
-    }
-
-    .about .profile {
-        width: 180px;
-        max-width: 100%;
-        height: 230px;
-        object-fit: cover;
-        margin: 0;
-    }
-
-    .about-text {
-        width: 100%;
-        min-width: 0;
-        min-height: 0;
-        flex: none;
-        padding: 20px;
-        box-sizing: border-box;
-        font-size: 16px;
-        line-height: 1.7;
-        text-align: left;
-    }
+    /* Header */
 
     .title h1 {
         font-size: 26px;
@@ -420,30 +402,78 @@ body::before {
         font-size: 16px;
     }
 
-    .gallery,
-    .cosplay-gallery {
-        grid-template-columns: 1fr;
+    /* About Me */
+
+    .about {
+        width: 100%;
+        max-width: 100%;
+        padding: 0;
+    }
+
+    .about h2 {
+        text-align: center;
+    }
+
+    .about-content {
+        display: flex;
+        flex-direction: column !important;
+        align-items: center;
+        width: 100%;
         gap: 20px;
     }
 
-    .resume {
-        padding: 20px;
-        box-sizing: border-box;
+    .about .profile {
+        width: 180px;
+        max-width: 100%;
+        height: 230px;
+        object-fit: cover;
+        margin: 0;
     }
-}
-body::before {
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
 
-    transform: none;
+    .about-text {
+        width: 100% !important;
+        max-width: 100%;
+        min-width: 0;
+        min-height: 0;
+        flex: none !important;
 
-    background-size: cover;
-    background-position: center;
-    opacity: 0.3;
-}
-@media (max-width: 768px) {
+        padding: 20px;
+        font-size: 16px;
+        line-height: 1.7;
+        text-align: left;
+        overflow-wrap: break-word;
+    }
+
+    /* Gallery */
+
+    .gallery,
+    .cosplay-gallery {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    /* Resume */
+
+    .resume {
+        width: 100%;
+        max-width: 100%;
+        padding: 20px;
+    }
+
+    /* Background */
+
+    body::before {
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        transform: none;
+        background-size: cover;
+        background-position: center;
+        opacity: 0.3;
+    }
+
+    /* Reduce number of falling petals */
+
     .blossoms span:nth-child(even) {
         display: none;
     }
