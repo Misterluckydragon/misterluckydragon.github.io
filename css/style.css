@@ -1,14 +1,20 @@
 @import url('https://fonts.googleapis.com/css2?family=Federo&display=swap');
 
-/* General page styling */
+/* Page layout */
 
 body {
+    margin: 0;
     background-color: #fcfbf9;
     font-family: "Federo", sans-serif;
-    font-weight: 400;
-    font-style: normal;
-    margin: 0;
     isolation: isolate;
+}
+
+.wrapper {
+    position: relative;
+    z-index: 1;
+    width: 90%;
+    max-width: 1400px;
+    margin: 40px auto;
 }
 
 /* Dragon painting */
@@ -18,23 +24,16 @@ body::before {
     position: fixed;
     top: 50%;
     left: 50%;
-
     width: 100vh;
     height: 100vw;
-
-    background-image: url("dragonintheclouds.webp");
-    background-size: 115% 115%;
-    background-position: center;
-    background-repeat: no-repeat;
-
+    background: url("dragonintheclouds.webp") center / 115% 115% no-repeat;
     transform: translate(-50%, -50%) rotate(90deg);
-
     opacity: 0.5;
     pointer-events: none;
     z-index: -2;
 }
 
-/* Chinese ink blossoms */
+/* Falling blossoms */
 
 .blossoms {
     position: fixed;
@@ -48,76 +47,35 @@ body::before {
     position: absolute;
     top: -30px;
     left: var(--x);
-
-    width: 12px;
-    height: 17px;
-
-    background: radial-gradient(
-        ellipse at 70% 20%,
-        #e4c5ca,
-        #000000 65%,
-        #ffffff
-    );
-
-    border-radius: 85% 15% 75% 50%;
+    width: 10px;
+    height: 14px;
+    background: radial-gradient(ellipse at 70% 20%, #e4c5ca, #000 65%, #fff);
     border: 0.5px solid #88636c;
+    border-radius: 85% 15% 75% 50%;
     opacity: 0.65;
-
     animation: falling var(--speed) linear infinite;
     animation-delay: var(--delay);
 }
 
-.blossoms span:nth-child(3n + 1) {
-    --wind: 120px;
-    --spin: 360deg;
-    width: 10px;
-    height: 14px;
-}
-
 .blossoms span:nth-child(3n + 2) {
-    --wind: -90px;
-    --spin: -540deg;
     width: 15px;
     height: 20px;
 }
 
 .blossoms span:nth-child(3n) {
-    --wind: 45px;
-    --spin: 720deg;
     width: 8px;
     height: 11px;
     opacity: 0.4;
 }
 
 @keyframes falling {
-    0% {
-        transform: translate(0, -30px) rotate(0deg);
-    }
-
-    30% {
-        transform: translate(50px, 30vh) rotate(120deg);
-    }
-
-    65% {
-        transform: translate(-20px, 65vh) rotate(240deg);
-    }
-
-    100% {
-        transform: translate(100px, 110vh) rotate(360deg);
-    }
+    0%   { transform: translate(0, -30px) rotate(0deg); }
+    30%  { transform: translate(50px, 30vh) rotate(120deg); }
+    65%  { transform: translate(-20px, 65vh) rotate(240deg); }
+    100% { transform: translate(100px, 110vh) rotate(360deg); }
 }
 
-/* Main website container */
-
-.wrapper {
-    width: 90%;
-    max-width: 1400px;
-    margin: 40px auto;
-    position: relative;
-    z-index: 1;
-}
-
-/* Header */
+/* Header and navigation */
 
 .title {
     text-align: center;
@@ -125,92 +83,56 @@ body::before {
 }
 
 .title h1 {
+    margin: 0;
     font-size: 32px;
     font-weight: normal;
     letter-spacing: 5px;
     text-transform: uppercase;
-    color: #000000;
-    margin: 0;
+    color: black;
 }
 
-/* Navigation */
-
 .title nav {
-    margin-top: 15px;
     display: flex;
     justify-content: center;
     gap: 30px;
+    margin-top: 15px;
 }
 
-.title nav a {
+.title nav a,
+.project {
     color: black;
     text-decoration: none;
-}
-
-.title nav a:visited {
-    color: black;
 }
 
 .title nav a:hover {
     color: gray;
 }
 
-/* Gallery */
+/* Galleries */
 
-.gallery {
+.gallery,
+.cosplay-gallery {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 35px;
 }
+
 .gallery-title {
     text-align: center;
     font-size: 26px;
     letter-spacing: 3px;
 }
 
-.cosplay-gallery .project {
-    border: 1px solid black;
-    background: white;
-    overflow: hidden;
-}
-
-.cosplay-gallery .project h3 {
-    font-size: 20px;
-    font-weight: normal;
-    margin: 15px 10px 5px;
-}
-
-.cosplay-gallery .project p {
-    font-size: 14px;
-    color: #666666;
-    padding: 0 10px 15px;
-}
-.extra {
-    grid-column: 1 / -1;
-    justify-self: center;
-
-    width: 100%;
-    max-width: 230px;
-    max-height: 500px;
-    margin: 20px auto;
-    box-sizing: border-box;
-}
-
-.extra h3 {
-    padding: 20px;
-    font-size: 24px;
-}
-
 .column {
-    border: none;
     padding: 8px;
+    border: none;
 }
 
 .column h3 {
+    padding: 6px;
     text-align: center;
     text-transform: uppercase;
     background: white;
-    padding: 6px;
     box-shadow: 0 3px 10px #00000015;
 }
 
@@ -218,20 +140,23 @@ body::before {
 
 .project {
     display: block;
-    background: white;
     margin-bottom: 25px;
     text-align: center;
-    text-decoration: none;
-    color: black;
+    background: white;
     box-shadow: 0 5px 10px #00000020;
     transition: transform 0.2s;
 }
 
-.project img {
+.project:hover {
+    transform: translateY(-5px);
+}
+
+.project img,
+.cosplay-gallery img {
+    display: block;
     width: 100%;
     height: 240px;
     object-fit: cover;
-    display: block;
 }
 
 .project p {
@@ -239,39 +164,72 @@ body::before {
     padding: 12px;
 }
 
-.project:hover {
-    transform: translateY(-5px);
+.cosplay-gallery .project {
+    border: 1px solid black;
+    overflow: hidden;
 }
 
-/* Tablet layout */
-
-@media (max-width: 800px) {
-    .gallery {
-        grid-template-columns: repeat(2, 1fr);
-    }
+.cosplay-gallery .project h3 {
+    margin: 15px 10px 5px;
+    font-size: 20px;
+    font-weight: normal;
 }
 
-/* Mobile layout */
-
-@media (max-width: 480px) {
-    .gallery {
-        grid-template-columns: 1fr;
-    }
-
-    .title h1 {
-        letter-spacing: 5px;
-    }
+.cosplay-gallery .project p {
+    padding: 0 10px 15px;
+    font-size: 14px;
+    color: #666;
 }
 
-/* Accessibility */
+/* Image collages */
 
-@media (prefers-reduced-motion: reduce) {
-    .blossoms {
-        display: none;
-    }
+.collage {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: minmax(0, 1fr);
+    width: 100%;
+    height: 240px;
+    gap: 2px;
+    overflow: hidden;
+}
+
+.project .collage img {
+    height: 100%;
+    min-height: 0;
+}
+
+.collage[data-count="1"] img {
+    grid-column: 1 / -1;
+}
+
+/* Joke collection */
+
+.extra {
+    grid-column: 1 / -1;
+    justify-self: center;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 230px;
+    max-height: 500px;
+    margin: 20px auto;
+}
+
+.extra h3 {
+    padding: 20px;
+    font-size: 24px;
+}
+
+.jokes li {
+    padding-left: 15px;
+    line-height: 1.6;
 }
 
 /* About Me */
+
+.about h2 {
+    text-align: left;
+    padding-left: 60px;
+}
 
 .about-content {
     display: flex;
@@ -279,35 +237,33 @@ body::before {
     gap: 40px;
 }
 
-.about h2 {
-    text-align: left;
-    padding-left: 60px;
-}
-
 .about .profile {
+    flex-shrink: 0;
     width: 220px;
     height: 280px;
     object-fit: cover;
     object-position: center 35%;
     border-radius: 10px;
-    flex-shrink: 0;
 }
 
-.about-text {
+.about-text,
+.resume .message h1 {
     background: white;
     border: 2px solid black;
     border-radius: 10px;
+}
 
-    padding: 30px;
-    min-height: 220px;
+.about-text {
+    flex: 1;
     box-sizing: border-box;
-
+    min-width: 0;
+    min-height: 220px;
+    padding: 30px;
     text-align: left;
     font-size: 18px;
     line-height: 1.5;
-    flex: 1;
+    overflow-wrap: break-word;
 }
-
 
 /* Resume */
 
@@ -335,77 +291,15 @@ body::before {
     margin: 15px 0;
 }
 
-.resume .message h1 {
-    background: white;
-    border: 2px solid black;
-    border-radius: 10px;
+/* Mobile */
 
-   
-}
-
-/* Resume */
-
-.jokes li {
-    padding-left: 15px;
-    line-height: 1.6;
-}
-
-.cosplay-gallery {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 35px;
-}
-
-.cosplay-gallery img {
-    width: 100%;
-    height: 240px;
-    object-fit: cover;
-    object-position: center;
-    display: block;
-}
-
-/*collage main */
-.collage {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-auto-rows: minmax(0, 1fr);
-
-    height: 240px;
-    width: 100%;
-    gap: 2px;
-    overflow: hidden;
-}
-
-.project .collage img {
-    width: 100%;
-    height: 100%;
-    min-height: 0;
-    object-fit: cover;
-    display: block;
-}
-
-/* Only one image */
-
-.collage[data-count="1"] img {
-    grid-column: 1 / -1;
-}
-
-
-/* Mobile layout */
-@media (max-width: 768px) {
-    .about h2 {
-        text-align: center;
-        width: 100%;
-        margin: 0 auto 20px;
-    }
-}
 @media screen and (max-width: 768px) {
-
     * {
         box-sizing: border-box;
     }
 
-    html, body {
+    html,
+    body {
         width: 100%;
         margin: 0;
         overflow-x: hidden;
@@ -413,11 +307,21 @@ body::before {
 
     .wrapper {
         width: 92%;
-        max-width: 100%;
         margin: 20px auto;
     }
 
-    /* Header */
+    body::before {
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        transform: none;
+        background-size: cover;
+        opacity: 0.3;
+    }
+
+    .blossoms span:nth-child(even) {
+        display: none;
+    }
 
     .title h1 {
         font-size: 26px;
@@ -430,28 +334,25 @@ body::before {
         font-size: 16px;
     }
 
-    /* About Me */
+    .gallery,
+    .cosplay-gallery {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+    }
 
     .about {
         width: 100%;
-        max-width: 100%;
         padding: 0;
     }
 
-.about h2 {
-    display: block;
-    text-align: center ;
-    padding: 0 ;
-    width: 100%;
-    margin: 0 0 20px;
-}
-}
+    .about h2 {
+        text-align: center;
+        padding: 0;
+        margin: 0 0 20px;
+    }
 
     .about-content {
-        display: flex;
-        flex-direction: column !important;
-        align-items: center;
-        width: 100%;
+        flex-direction: column;
         gap: 20px;
     }
 
@@ -459,119 +360,28 @@ body::before {
         width: 180px;
         max-width: 100%;
         height: 230px;
-        object-fit: cover;
         margin: 0;
     }
 
     .about-text {
-        width: 100% !important;
-        max-width: 100%;
-        min-width: 0;
+        flex: none;
+        width: 100%;
         min-height: 0;
-        flex: none !important;
-
         padding: 20px;
         font-size: 16px;
         line-height: 1.7;
-        text-align: left;
-        overflow-wrap: break-word;
     }
-
-    /* Gallery */
-
-    .gallery,
-    .cosplay-gallery {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 20px;
-    }
-
-
-    /* Resume */
 
     .resume {
         width: 100%;
-        max-width: 100%;
         padding: 20px;
     }
+}
 
-    /* Background */
+/* Accessibility */
 
-    body::before {
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        transform: none;
-        background-size: cover;
-        background-position: center;
-        opacity: 0.3;
-    }
-
-    /* Reduce number of falling petals */
-
-    .blossoms span:nth-child(even) {
+@media (prefers-reduced-motion: reduce) {
+    .blossoms {
         display: none;
-    }
-
-/* Restore desktop layout */
-
-@media screen and (min-width: 769px) {
-
-    .wrapper {
-        width: 90%;
-        max-width: 1400px;
-        margin: 40px auto;
-    }
-
-    /* Restore three columns */
-
-    .gallery,
-    .cosplay-gallery {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 35px;
-    }
-
-    .gallery > .column {
-        grid-column: auto;
-        width: auto;
-        justify-self: stretch;
-    }
-
-    /* Restore card dimensions */
-
-    .project img {
-        width: 100%;
-        height: 240px;
-        object-fit: cover;
-    }
-
-    .project .collage img {
-        height: 100%;
-    }
-
-    /* Restore rotated dragon background */
-
-    body::before {
-        inset: auto;
-        top: 50%;
-        left: 50%;
-
-        width: 100vh;
-        height: 100vw;
-
-        transform: translate(-50%, -50%) rotate(90deg);
-
-        background-size: 115% 115%;
-        background-position: center;
-        opacity: 0.5;
-    }
-
-    /* Keep Joke Collection centred */
-
-    .extra {
-        grid-column: 1 / -1;
-        justify-self: center;
-        max-width: 230px;
-        margin: 20px auto;
     }
 }
