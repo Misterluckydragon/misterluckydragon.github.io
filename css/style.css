@@ -144,12 +144,10 @@ body::before {
     text-align: center;
     background: white;
     box-shadow: 0 5px 10px #00000020;
-    transition: transform 0.2s;
+ 
 }
 
-.project:hover {
-    transform: translateY(-5px);
-}
+
 
 .project img,
 .cosplay-gallery img {
