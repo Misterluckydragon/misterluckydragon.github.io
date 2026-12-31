@@ -1,0 +1,371 @@
+@import url('https://fonts.googleapis.com/css2?family=Federo&display=swap');
+
+/* General page styling */
+
+body {
+    background-color: #fcfbf9;
+    font-family: "Federo", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    margin: 0;
+    isolation: isolate;
+}
+
+/* Dragon painting */
+
+body::before {
+    content: "";
+    position: fixed;
+    top: 50%;
+    left: 50%;
+
+    width: 100vh;
+    height: 100vw;
+
+    background-image: url("dragonintheclouds.jpg");
+    background-size: 115% 115%;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    transform: translate(-50%, -50%) rotate(90deg);
+
+    opacity: 0.5;
+    pointer-events: none;
+    z-index: -2;
+}
+
+/* Chinese ink blossoms */
+
+.blossoms {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.blossoms span {
+    position: absolute;
+    top: -30px;
+    left: var(--x);
+
+    width: 12px;
+    height: 17px;
+
+    background: radial-gradient(
+        ellipse at 70% 20%,
+        #e4c5ca,
+        #000000 65%,
+        #ffffff
+    );
+
+    border-radius: 85% 15% 75% 50%;
+    border: 0.5px solid #88636c;
+    opacity: 0.65;
+
+    animation: falling var(--speed) linear infinite;
+    animation-delay: var(--delay);
+}
+
+.blossoms span:nth-child(3n + 1) {
+    --wind: 120px;
+    --spin: 360deg;
+    width: 10px;
+    height: 14px;
+}
+
+.blossoms span:nth-child(3n + 2) {
+    --wind: -90px;
+    --spin: -540deg;
+    width: 15px;
+    height: 20px;
+}
+
+.blossoms span:nth-child(3n) {
+    --wind: 45px;
+    --spin: 720deg;
+    width: 8px;
+    height: 11px;
+    opacity: 0.4;
+}
+
+@keyframes falling {
+    0% {
+        transform: translate(0, -30px) rotate(0deg);
+    }
+
+    30% {
+        transform: translate(50px, 30vh) rotate(120deg);
+    }
+
+    65% {
+        transform: translate(-20px, 65vh) rotate(240deg);
+    }
+
+    100% {
+        transform: translate(100px, 110vh) rotate(360deg);
+    }
+}
+
+/* Main website container */
+
+.wrapper {
+    width: 90%;
+    max-width: 1400px;
+    margin: 40px auto;
+    position: relative;
+    z-index: 1;
+}
+
+/* Header */
+
+.title {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.title h1 {
+    font-size: 32px;
+    font-weight: normal;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: #000000;
+    margin: 0;
+}
+
+/* Navigation */
+
+.title nav {
+    margin-top: 15px;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+}
+
+.title nav a {
+    color: black;
+    text-decoration: none;
+}
+
+.title nav a:visited {
+    color: black;
+}
+
+.title nav a:hover {
+    color: gray;
+}
+
+/* Gallery */
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 35px;
+}
+
+.extra {
+    grid-column: 1 / -1;
+    justify-self: center;
+
+    width: 100%;
+    max-width: 230px;
+    max-height: 500px;
+    margin: 20px auto;
+    box-sizing: border-box;
+}
+
+.extra h3 {
+    padding: 20px;
+    font-size: 24px;
+}
+
+.column {
+    border: none;
+    padding: 8px;
+}
+
+.column h3 {
+    text-align: center;
+    text-transform: uppercase;
+    background: white;
+    padding: 6px;
+    box-shadow: 0 3px 10px #00000015;
+}
+
+/* Project cards */
+
+.project {
+    display: block;
+    background: white;
+    margin-bottom: 25px;
+    text-align: center;
+    text-decoration: none;
+    color: black;
+    box-shadow: 0 5px 10px #00000020;
+    transition: transform 0.2s;
+}
+
+.project img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    display: block;
+}
+
+.project p {
+    margin: 0;
+    padding: 12px;
+}
+
+.project:hover {
+    transform: translateY(-5px);
+}
+
+/* Tablet layout */
+
+@media (max-width: 800px) {
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Mobile layout */
+
+@media (max-width: 480px) {
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .title h1 {
+        letter-spacing: 5px;
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .blossoms {
+        display: none;
+    }
+}
+
+/* About Me */
+
+.about-content {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.about h2 {
+    text-align: left;
+    padding-left: 60px;
+}
+
+.about .profile {
+    width: 220px;
+    height: 280px;
+    object-fit: cover;
+    object-position: center 35%;
+    border-radius: 10px;
+    flex-shrink: 0;
+}
+
+.about-text {
+    background: white;
+    border: 2px solid black;
+    border-radius: 10px;
+
+    padding: 30px;
+    min-height: 220px;
+    box-sizing: border-box;
+
+    text-align: left;
+    font-size: 18px;
+    line-height: 1.5;
+    flex: 1;
+}
+
+
+/* Resume */
+
+.resume {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.85);
+    text-align: center;
+    line-height: 1.8;
+    box-shadow: 0 5px 10px #00000020;
+}
+
+.resume h2 {
+    font-weight: normal;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+}
+
+.resume .profile {
+    width: 180px;
+    height: 380px;
+    object-fit: cover;
+    border-radius: 10%;
+    margin: 15px 0;
+}
+
+.resume .message h1 {
+    background: white;
+    border: 2px solid black;
+    border-radius: 10px;
+
+   
+}
+
+/* Resume */
+
+.jokes li {
+    padding-left: 15px;
+    line-height: 1.6;
+}
+
+.cosplay-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 35px;
+}
+
+.cosplay-gallery img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+/*collage main */
+.collage {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: minmax(0, 1fr);
+
+    height: 240px;
+    width: 100%;
+    gap: 2px;
+    overflow: hidden;
+}
+
+.project .collage img {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: cover;
+    display: block;
+}
+
+/* Only one image */
+
+.collage[data-count="1"] img {
+    grid-column: 1 / -1;
+}
+
+/* Three images */
