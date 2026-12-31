@@ -162,7 +162,29 @@ body::before {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 35px;
 }
+.gallery-title {
+    text-align: center;
+    font-size: 26px;
+    letter-spacing: 3px;
+}
 
+.cosplay-gallery .project {
+    border: 1px solid black;
+    background: white;
+    overflow: hidden;
+}
+
+.cosplay-gallery .project h3 {
+    font-size: 20px;
+    font-weight: normal;
+    margin: 15px 10px 5px;
+}
+
+.cosplay-gallery .project p {
+    font-size: 14px;
+    color: #666666;
+    padding: 0 10px 15px;
+}
 .extra {
     grid-column: 1 / -1;
     justify-self: center;
@@ -462,29 +484,7 @@ body::before {
         grid-template-columns: minmax(0, 1fr);
         gap: 20px;
     }
-.gallery-title {
-    text-align: center;
-    font-size: 26px;
-    letter-spacing: 3px;
-}
 
-.cosplay-gallery .project {
-    border: 1px solid black;
-    background: white;
-    overflow: hidden;
-}
-
-.cosplay-gallery .project h3 {
-    font-size: 20px;
-    font-weight: normal;
-    margin: 15px 10px 5px;
-}
-
-.cosplay-gallery .project p {
-    font-size: 14px;
-    color: #666666;
-    padding: 0 10px 15px;
-}
 
     /* Resume */
 
