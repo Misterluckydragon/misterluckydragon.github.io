@@ -512,3 +512,66 @@ body::before {
         display: none;
     }
 
+/* Restore desktop layout */
+
+@media screen and (min-width: 769px) {
+
+    .wrapper {
+        width: 90%;
+        max-width: 1400px;
+        margin: 40px auto;
+    }
+
+    /* Restore three columns */
+
+    .gallery,
+    .cosplay-gallery {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 35px;
+    }
+
+    .gallery > .column {
+        grid-column: auto;
+        width: auto;
+        justify-self: stretch;
+    }
+
+    /* Restore card dimensions */
+
+    .project img {
+        width: 100%;
+        height: 240px;
+        object-fit: cover;
+    }
+
+    .project .collage img {
+        height: 100%;
+    }
+
+    /* Restore rotated dragon background */
+
+    body::before {
+        inset: auto;
+        top: 50%;
+        left: 50%;
+
+        width: 100vh;
+        height: 100vw;
+
+        transform: translate(-50%, -50%) rotate(90deg);
+
+        background-size: 115% 115%;
+        background-position: center;
+        opacity: 0.5;
+    }
+
+    /* Keep Joke Collection centred */
+
+    .extra {
+        grid-column: 1 / -1;
+        justify-self: center;
+        max-width: 230px;
+        margin: 20px auto;
+    }
+}
